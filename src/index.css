@@ -1,0 +1,312 @@
+:root {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.5);
+  --glass-bg: rgba(30, 41, 59, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+  --dice-bg: linear-gradient(135deg, #e0e7ff 0%, #ffffff 100%);
+  --dice-color: #1e293b;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-y: auto;
+  /* Allow scrolling */
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 10%, #1e1b4b 0%, var(--bg-color) 100%);
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100dvh;
+  max-height: 100vh;
+  /* Prevent overflow from pushing content */
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at center, #1e1e2f 0%, #0f0f1a 100%);
+  color: white;
+  overflow: hidden;
+  /* Contain scrolling within */
+}
+
+
+
+#root {
+  width: 100%;
+  max-width: 600px;
+  /* Mobile focused max width */
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--glass-bg);
+  cursor: pointer;
+  transition: all 0.25s;
+  color: var(--text-color);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+button:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 6px;
+  border: 2px solid #0f172a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #60a5fa;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 rgba(0, 0, 0, 0.2);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 6px;
+  border: 2px solid #1e293b;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Utilities */
+/* Glass Panel -> Now White Card */
+.glass-panel {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.title-gradient {
+  background: linear-gradient(to right, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  font-weight: 800;
+}
+
+/* 3D Dice Styles - White Cube Look */
+.dice-scene {
+  width: 80px;
+  height: 80px;
+  perspective: 600px;
+}
+
+.dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateZ(-40px);
+  /* Center pivot */
+}
+
+.dice-face {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #334155;
+  /* Depth Shadow */
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.05),
+    /* Inner depth */
+    inset 2px 2px 5px rgba(255, 255, 255, 0.8),
+    /* Top-left highlight */
+    inset -2px -2px 5px rgba(0, 0, 0, 0.05);
+  /* Bottom-right shadow */
+  backface-visibility: hidden;
+}
+
+/* Face Transforms */
+.face-front {
+  transform: rotateY(0deg) translateZ(40px);
+}
+
+.face-back {
+  transform: rotateY(180deg) translateZ(40px);
+}
+
+.face-right {
+  transform: rotateY(90deg) translateZ(40px);
+}
+
+.face-left {
+  transform: rotateY(-90deg) translateZ(40px);
+}
+
+.face-top {
+  transform: rotateX(90deg) translateZ(40px);
+}
+
+.face-bottom {
+  transform: rotateX(-90deg) translateZ(40px);
+}
+
+
+/* Text Generator Style */
+/* Text Generator Style - Clean Light Theme */
+.text-generator-card {
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  /* Use app font, not monospace */
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  min-width: 80px;
+  /* Match dice width */
+  min-height: 80px;
+  /* Match dice height */
+  height: 80px;
+  /* Force fix height */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Remove scanline */
+.text-generator-card::before {
+  display: none;
+}
+
+/* Grid Layout for Dice */
+.dice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 24px;
+  place-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 12px;
+  margin: 0 auto;
+}
+
+/* Force max 3 columns */
+.dice-grid>* {
+  max-width: 120px;
+}
+
+/* Dice Configuration Grid - 3x3 Layout */
+.dice-config-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+}
+
+.dice-config-card {
+  min-height: 120px;
+}
+
+@media (max-width: 480px) {
+  .dice-config-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dice-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}

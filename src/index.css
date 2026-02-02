@@ -61,15 +61,16 @@ body {
 
 .app-container {
   width: 100%;
-  min-height: 100dvh;
-  max-height: 100vh;
-  /* Prevent overflow from pushing content */
+  height: 100vh;
+  /* Fixed height to viewport */
   display: flex;
   flex-direction: column;
   background: radial-gradient(circle at center, #1e1e2f 0%, #0f0f1a 100%);
   color: white;
-  overflow: hidden;
+  overflow: auto;
   /* Contain scrolling within */
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 
@@ -79,11 +80,14 @@ body {
   max-width: 600px;
   /* Mobile focused max width */
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0;
+  /* Remove padding to fix height calculation */
   text-align: center;
-  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
 }
 
 button {

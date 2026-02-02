@@ -48,7 +48,7 @@ function App() {
         </p>
       </header>
 
-      <main className={`flex-1 w-full max-w-md mx-auto relative flex flex-col bg-white/50 backdrop-blur rounded-3xl shadow-xl border border-white/20 my-8 min-h-0 ${view === 'history' ? '' : 'gap-4'}`}>
+      <main className={`flex-1 w-full max-w-md mx-auto relative flex flex-col bg-white/50 backdrop-blur rounded-3xl shadow-xl border border-white/20 min-h-0 ${view === 'history' ? '' : 'gap-4'}`}>
         {view === 'config' && (
           <div className="flex-1 overflow-y-auto p-4 space-y-6">
             {/* Global Settings */}
@@ -102,8 +102,8 @@ function App() {
         )}
 
         {view === 'rolling' && (
-          <>
-            <div className="flex-1 min-h-0 flex flex-col">
+          <div className="flex-1 min-h-0 flex flex-col h-full">
+            <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
               <RollerBoard
                 dice={dice}
                 onBack={() => setView('config')}
@@ -120,7 +120,7 @@ function App() {
                 onViewHistory={() => setView('history')}
               />
             </div>
-          </>
+          </div>
         )}
 
         {view === 'history' && (
